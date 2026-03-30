@@ -5,17 +5,18 @@ import winsound
 
 
 
-notification.notify(
-    title="Focus System gestart ⚡",
-    message=f"Start in {moder} mode",
-    timeout=10
-)
-
-
 total_blocks = 0
 WORK_MINUTES = 25 #verander naar 50 als ik 50 min wil ipv 25 focus
 block = 1
 moder = "LEARNING"
+
+
+
+
+notification.notify(
+    title="Focus System gestart ⚡",
+    message=f"Start in {moder} mode",
+    timeout=10 )
 
 BREAK_MESSAGE = [
     "Water pakken 💧",
@@ -35,9 +36,14 @@ while True:
 
 
     winsound.Beep(1000, 1000) # BEEEEEPPPP SOUUUNDDDD 
+
+    total_blocks += 1 #telt het aantal voltooide blokken
+
+
+
     notification.notify(
-        title=f"{moder} | Blok {block} klaar! ✅⚡",
-        message=random.choice(BREAK_MESSAGE),
+        title=f"{moder} | Blok {block} | Totaal {total_blocks} ✅⚡",
+        message=f"{random.choice(BREAK_MESSAGE)}\nTotaal vandaag: {total_blocks}"
         timeout=30
     )
 
