@@ -67,4 +67,6 @@ while True:
             timeout=30
         )
 
+        # reset block count for the next mode and continue
+
         block = 1
